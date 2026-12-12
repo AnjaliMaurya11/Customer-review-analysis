@@ -1,94 +1,61 @@
+
 import pandas as pd
-import pickle
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.feature_extraction import text
-from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+import os
 
-print(" Training models...")
+# Load dataset
+df = pd.read_csv("dataset/cleaned_reviews.csv")
 
-# =========================
-#  LOAD DATASET
-# =========================
-df = pd.read_csv(
-    "app/dataset/Womens Clothing E-Commerce Reviews.csv",
-    encoding="latin1"
+# Remove rows with missing model input or target
+df = df.dropna(subset=["cleaned_review", "Sentiment"]).copy()
+
+# Ensure sentiment is integer
+df["Sentiment"] = df["Sentiment"].astype(int)
+
+# Verify sentiment classes
+print("Sentiment distribution:")
+print(df["Sentiment"].value_counts().sort_index())
+
+assert set(df["Sentiment"].unique()) == {0, 1, 2}, \
+    "Expected sentiment labels: 0, 1, 2"
+
+# Split 70% training and 30% temporary
+train_df, temp_df = train_test_split(
+    df,
+    test_size=0.30,
+    random_state=42,
+    stratify=df["Sentiment"]
 )
 
-# Keep required columns
-df = df[['Review Text', 'Rating']].dropna()
-
-# =========================
-#  CONVERT RATING → SENTIMENT
-# =========================
-def convert_rating(r):
-    if r >= 4:
-        return "Positive"
-    elif r == 3:
-        return "Neutral"
-    else:
-        return "Negative"
-
-df['Sentiment'] = df['Rating'].apply(convert_rating)
-
-# =========================
-#  REMOVE NEUTRAL (IMPORTANT)
-# =========================
-df = df[df['Sentiment'] != 'Neutral']
-
-# =========================
-#  CUSTOM STOPWORDS
-# =========================
-custom_stopwords = list(text.ENGLISH_STOP_WORDS - {'not', 'no', 'nor'})
-
-# =========================
-#  1. KEYWORD MODEL
-# =========================
-keyword_vectorizer = TfidfVectorizer(
-    stop_words=custom_stopwords,
-    max_features=5000,
-    ngram_range=(1, 2)
+# Split temporary data into 15% validation and 15% testing
+val_df, test_df = train_test_split(
+    temp_df,
+    test_size=0.50,
+    random_state=42,
+    stratify=temp_df["Sentiment"]
 )
 
-keyword_vectorizer.fit(df['Review Text'])
+# Save datasets
+output_dir = "dataset/splits"
+os.makedirs(output_dir, exist_ok=True)
 
-# Save keyword model
-pickle.dump(keyword_vectorizer, open("app/tfidf.pkl", "wb"))
+train_df.to_csv(f"{output_dir}/train.csv", index=False)
+val_df.to_csv(f"{output_dir}/validation.csv", index=False)
+test_df.to_csv(f"{output_dir}/test.csv", index=False)
 
-# =========================
-#  2. SENTIMENT MODEL (BINARY)
-# =========================
-sentiment_vectorizer = TfidfVectorizer(
-    stop_words=custom_stopwords,
-    max_features=5000
-)
+# Display results
+for name, data in [
+    ("Training", train_df),
+    ("Validation", val_df),
+    ("Testing", test_df)
+]:
+    print(f"\n{name}: {len(data)} reviews")
+    print(data["Sentiment"].value_counts().sort_index())
 
-# Convert text → features
-X = sentiment_vectorizer.fit_transform(df['Review Text'])
-y = df['Sentiment']   # Only Positive & Negative now
+print("\nAll datasets saved successfully!")
 
-#  Train-Test Split
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+train_reviews = set(train_df["cleaned_review"])
+val_reviews = set(val_df["cleaned_review"])
+test_reviews = set(test_df["cleaned_review"])
 
-#  Train model (NO Neutral)
-model = LogisticRegression(max_iter=200)
 
-model.fit(X_train, y_train)
-
-#  Evaluate
-accuracy = model.score(X_test, y_test)
-print(" Model Accuracy:", round(accuracy * 100, 2), "%")
-
-#  Retrain on full data
-model.fit(X, y)
-
-# Save sentiment model
-pickle.dump(sentiment_vectorizer, open("app/tfidf_sentiment.pkl", "wb"))
-pickle.dump(model, open("app/sentiment_model.pkl", "wb"))
-
-# =========================
-#  DONE
-# =========================
-print(" Models trained and saved successfully!")
