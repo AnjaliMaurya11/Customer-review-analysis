@@ -20,3 +20,6 @@ def extract_keywords(reviews, top_n=10):
                 phrase_counter[phrase] += 1
 
     return phrase_counter.most_common(top_n)
+
+
+    

@@ -5,10 +5,10 @@ from sklearn.feature_extraction import text
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
 
-print("🚀 Training models...")
+print(" Training models...")
 
 # =========================
-# 🔹 LOAD DATASET
+#  LOAD DATASET
 # =========================
 df = pd.read_csv(
     "app/dataset/Womens Clothing E-Commerce Reviews.csv",
@@ -19,7 +19,7 @@ df = pd.read_csv(
 df = df[['Review Text', 'Rating']].dropna()
 
 # =========================
-# 🔹 CONVERT RATING → SENTIMENT
+#  CONVERT RATING → SENTIMENT
 # =========================
 def convert_rating(r):
     if r >= 4:
@@ -32,17 +32,17 @@ def convert_rating(r):
 df['Sentiment'] = df['Rating'].apply(convert_rating)
 
 # =========================
-# 🔥 REMOVE NEUTRAL (IMPORTANT)
+#  REMOVE NEUTRAL (IMPORTANT)
 # =========================
 df = df[df['Sentiment'] != 'Neutral']
 
 # =========================
-# 🔹 CUSTOM STOPWORDS
+#  CUSTOM STOPWORDS
 # =========================
 custom_stopwords = list(text.ENGLISH_STOP_WORDS - {'not', 'no', 'nor'})
 
 # =========================
-# 🔥 1. KEYWORD MODEL
+#  1. KEYWORD MODEL
 # =========================
 keyword_vectorizer = TfidfVectorizer(
     stop_words=custom_stopwords,
@@ -56,7 +56,7 @@ keyword_vectorizer.fit(df['Review Text'])
 pickle.dump(keyword_vectorizer, open("app/tfidf.pkl", "wb"))
 
 # =========================
-# 🔥 2. SENTIMENT MODEL (BINARY)
+#  2. SENTIMENT MODEL (BINARY)
 # =========================
 sentiment_vectorizer = TfidfVectorizer(
     stop_words=custom_stopwords,
@@ -67,21 +67,21 @@ sentiment_vectorizer = TfidfVectorizer(
 X = sentiment_vectorizer.fit_transform(df['Review Text'])
 y = df['Sentiment']   # Only Positive & Negative now
 
-# 🔹 Train-Test Split
+#  Train-Test Split
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-# 🔹 Train model (NO Neutral)
+#  Train model (NO Neutral)
 model = LogisticRegression(max_iter=200)
 
 model.fit(X_train, y_train)
 
-# 🔹 Evaluate
+#  Evaluate
 accuracy = model.score(X_test, y_test)
-print("🎯 Model Accuracy:", round(accuracy * 100, 2), "%")
+print(" Model Accuracy:", round(accuracy * 100, 2), "%")
 
-# 🔹 Retrain on full data
+#  Retrain on full data
 model.fit(X, y)
 
 # Save sentiment model
@@ -89,6 +89,6 @@ pickle.dump(sentiment_vectorizer, open("app/tfidf_sentiment.pkl", "wb"))
 pickle.dump(model, open("app/sentiment_model.pkl", "wb"))
 
 # =========================
-# ✅ DONE
+#  DONE
 # =========================
-print("✅ Models trained and saved successfully!")
+print(" Models trained and saved successfully!")

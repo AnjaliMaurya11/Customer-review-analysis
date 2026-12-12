@@ -4,54 +4,27 @@ body {
   font-family: Arial, sans-serif;
 }
 
-
-/* LANDING PAGE BACKGROUND */
-body:not(.result-page) {
-  background-image: url("bg5.png");
-  background-size: cover;
-  background-position: 50% 30%;
+body::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(37, 99, 235, 0.2);
+  filter: blur(100px);
+  z-index: -1;
 }
-
 
 /* RESULT PAGE BACKGROUND */
 .result-page {
-  background: linear-gradient(135deg, #e3ecff, #f5f7fa, #e9f1ff);
+  background: linear-gradient(108deg, #b3d9ff 0%, rgb(136 21 199 / 27%) 100%);
 }
-
-
-/* NAVBAR */
-.navbar {
-  background-color: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(5px);
-  padding: 8px;
-  border-radius: 0 0 16px 16px;
-  height: 50px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
-  display: flex;
-  border-bottom: 2px solid #07123d;
-}
-
-.navDiv {
-  margin-left: 20px;
-  font-size: 22px;
-  font-weight: 600;
-  background-color: #07123d;
-  padding: 10px 20px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-}
-
-.logo {
-  color: white;
-}
-
 
 /* CONTAINER */
 .container {
   margin-top: 20px;
 }
-
 
 /* CARD BASE STYLE */
 .card {
@@ -70,36 +43,8 @@ body:not(.result-page) {
   transform: translateY(-3px);
 }
 
-
-/* LANDING PAGE CARD SIZE */
-.upload-card {
-  width: 60%;
-  max-width: 650px;
-  margin: auto;
-}
-
-
-/* TITLE BOX */
-.txtbox {
-  color: #07123d;
-  padding: 5px;
-  margin-bottom: 10px;
-}
-
-
-/* INPUT FIELD */
-.inputbox {
-  width: 75%;
-  padding: 15px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  background-color: white;
-  border: 2px solid #07123d;
-}
-
-
 /* BUTTON */
-.btn {
+.Btn {
   border-radius: 12px;
   cursor: pointer;
   border: 2px solid #07123d;
@@ -111,11 +56,10 @@ body:not(.result-page) {
   transition: 0.15s ease;
 }
 
-.btn:hover {
+.Btn:hover {
   background: #07123d;
   color: #fff;
 }
-
 
 /* TEXT */
 p {
@@ -123,7 +67,6 @@ p {
   font-size: 22px;
   margin: 10px;
 }
-
 
 /* KPI METRIC CARDS (3D FLOAT STYLE) */
 .metric-card {
@@ -140,7 +83,6 @@ p {
   transform: translateY(-6px);
 }
 
-
 /* SENTIMENT COLORS */
 .positive {
   background: linear-gradient(135deg, #43cea2, #185a9d);
@@ -154,11 +96,9 @@ p {
   background: linear-gradient(135deg, #f7971e, #ffd200);
 }
 
-
 /* CHART + KEYWORD PANELS */
 .chart-card {
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.6);
   border-radius: 18px;
   box-shadow:
     0 10px 26px rgba(0, 0, 0, 0.14),
@@ -170,16 +110,9 @@ p {
   transform: translateY(-4px);
 }
 
-
 /* LIGHT BLUE SUMMARY PANEL (INSIGHT CARD) */
 .summary-card {
-  background: linear-gradient(
-    135deg,
-    #e6f0ff,
-    #dbeafe,
-    #eef4ff
-  );
-
+  background: rgba(255, 255, 255, 0.6);
   border-radius: 18px;
   box-shadow:
     0 12px 28px rgba(0, 0, 0, 0.14),
@@ -192,7 +125,6 @@ p {
   font-weight: 600;
 }
 
-
 /* KEYWORD LIST */
 ul {
   text-align: left;
@@ -204,9 +136,56 @@ li {
   margin-bottom: 6px;
 }
 
-/* ONLY RESULT PAGE SECTION HEADINGS + SUMMARY LEFT ALIGN */
+/* SECTION HEADINGS + SUMMARY LEFT ALIGN */
 
 .result-page .summary-card h5,
 .result-page .summary-card p {
   text-align: left;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0px 0px 15px 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: #07123d;
+  margin: 0.5rem;
+  padding-left: 1.2rem;
+}
+
+/* KEYWORD BOX */
+.keyword-box {
+  width: 260px;
+  min-height: 45px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(180deg, #b3d9ff 0%, rgb(136 21 199 / 27%) 100%) border-box;
+
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.keyword-box:hover {
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(180deg, #b3d9ff 0%, rgb(136 21 199 / 27%) 100%) border-box;
+
+  box-shadow: 0 4px 18px rgba(136, 21, 199, 0.25);
+
+  transform: translateY(-2px);
 }

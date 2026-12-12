@@ -24,11 +24,9 @@
 <!-- NAVBAR -->
 
 <div class="navbar">
-    <div class="navDiv">
-        <div style="background-color: white">
-            <i class="fa-solid fa-magnifying-glass-chart fa-lg"></i>
-        </div>
-        <p class="logo">Customer Review Analyzer</p>
+    <span class="logo"
+          ><i class="fa-solid fa-magnifying-glass-chart fa-lg"></i> Customer
+          Review Analyzer</span>
     </div>
 </div>
 
@@ -93,6 +91,8 @@
 
                 {% if rating_chart %}
                     {{ rating_chart | safe }}
+                {% else %}
+                    <p>Ratings not present in the dataset</p>    
                 {% endif %}
             </div>
         </div>
@@ -103,29 +103,68 @@
     <!-- KEYWORDS -->
 
     <div class="row mt-4">
-        <div class="col-md-12">
-            <div class="card chart-card p-3">
+    <div class="col-md-12">
+        <div class="card chart-card p-4">
 
-                <h5>Top Keywords</h5>
+            <h5 class="mb-3">Top Keywords</h5>
 
-                {% if keywords %}
-                    <ul>
-                        {% for word, count in keywords %}
-                            <li><b>{{ word }}</b> → {{ count }}</li>
+            {% if keywords %}
+            <div class="row gx-2 pt-4">
+
+                <!-- Left Column -->
+                <div class="col-md-6 px-4">
+                    <ul class="list-unstyled mb-0 ms-4">
+                        {% for word, count in keywords[:5] %}
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2 keyword-box">
+                                    <span class="fw-semibold small text-truncate">
+                                        {{ word }}
+                                    </span>
+
+                                    <span class="badge bg-primary-subtle text-primary ms-2 px-2 py-1">
+                                        {{ count }}
+                                    </span>
+                                </div>
+                            </li>
                         {% endfor %}
                     </ul>
-                {% endif %}
+                </div>
+
+                <!-- Right Column -->
+                <div class="col-md-6 px-4">
+                    <ul class="list-unstyled mb-0 ms-4">
+                        {% for word, count in keywords[5:] %}
+                            <li class="mb-2">
+                                <div class="d-flex justify-content-between align-items-center px-3 py-2 keyword-box">
+                                    <span class="fw-semibold small text-truncate">
+                                        {{ word }}
+                                    </span>
+
+                                    <span class="badge bg-primary-subtle text-primary ms-2 px-2 py-1">
+                                        {{ count }}
+                                    </span>
+                                </div>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
 
             </div>
+
+            {% else %}
+                <p class="text-muted">No keywords found</p>
+            {% endif %}
+
         </div>
     </div>
+</div>
 
 
     <!-- SUMMARY (FIXED) -->
 
-    <div class="card summary-card mt-4 p-3">
-        <h5>🧠 Automated Insight Summary</h5>
-        <p>{{ summary }}</p>
+    <div class="card summary-card mt-4 p-4">
+        <h5 class="text-center py-2 mb-3"> Automated Insight Summary</h5>
+        <p class="py-2">{{ summary }}</p>
     </div>
 
 
@@ -133,7 +172,7 @@
 
     <div class="text-center mt-4 mb-4">
         <a href="/">
-            <button class="btn btn-primary">
+            <button class="Btn">
                 Analyze Another Dataset
             </button>
         </a>

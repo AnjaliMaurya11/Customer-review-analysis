@@ -9,7 +9,7 @@ from nltk.tokenize import word_tokenize
 nltk.download('punkt')
 nltk.download('stopwords')
 
-# 🔹 Clean single text
+#  Clean single text
 def clean_text(text):
     text = str(text).lower()
 
@@ -26,7 +26,7 @@ def clean_text(text):
     return " ".join(words)
 
 
-# 🔹 Preprocess from CSV (file OR path)
+#  Preprocess from CSV (file OR path)
 def preprocess_csv(file):
     df = pd.read_csv(file)
 
@@ -40,7 +40,7 @@ def preprocess_csv(file):
     return df
 
 
-# 🔹 Preprocess manual input
+#  Preprocess manual input
 def preprocess_manual(text):
     reviews = text.split('\n')
 

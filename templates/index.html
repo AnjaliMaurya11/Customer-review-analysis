@@ -1,15 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Review Analyzer</title>
     <link
       rel="icon"
       type="image/png"
       href="{{ url_for('static', filename='favicon.png') }}"
     />
-    <title>Customer Review Analyzer</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
+      href="{{ url_for('static', filename='style2.css') }}"
     />
     <link
       rel="stylesheet"
@@ -17,36 +19,39 @@
     />
   </head>
   <body>
-    <div class="navbar">
-      <div class="navDiv">
-        <div style="background-color: white">
-          <i class="fa-solid fa-magnifying-glass-chart fa-lg"></i>
-        </div>
-        <p class="logo">Customer Review Analyzer</p>
+    <div class="mainBox">
+      <div class="navbar">
+        <span class="logo"
+          ><i class="fa-solid fa-magnifying-glass-chart fa-lg"></i> Customer
+          Review Analyzer</span
+        >
       </div>
-    </div>
-    <div class="container">
-      <div class="card upload-card">
-        <div class="txtbox">
-          <h1>
-            Analyze sentiment, discover trends, and make data-driven decisions
-            in seconds.
-          </h1>
+      <div class="content">
+        <div class="txt">
+          <h1>Analyze <span id="word"></span> in seconds.</h1>
+          <p>
+            Analyze customer reviews with ease! Upload your CSV file or enter
+            reviews manually to get insights and sentiment analysis. Start
+            understanding your customers better today!
+          </p>
         </div>
-        <form action="/predict" method="post" enctype="multipart/form-data">
-          <p>Upload csv file :</p>
+        <div class="inputArea">
+          <form action="/predict" method="post" enctype="multipart/form-data">
+            <p>Upload csv file :</p>
 
-          <input type="file" class="inputbox" name="file" accept=".csv" />
-          <p>OR</p>
-          <p>Enter reviews manually:</p>
-          <textarea
-            name="manual_reviews"
-            class="inputbox"
-            placeholder="Enter reviews here..."
-          ></textarea>
-          <button class="btn" type="submit">Generate Analysis</button>
-        </form>
+            <input type="file" class="inputbox" name="file" accept=".csv" />
+            <p>OR</p>
+            <p>Enter reviews manually:</p>
+            <textarea
+              name="manual_reviews"
+              class="inputbox"
+              placeholder="Enter reviews here..."
+            ></textarea>
+            <button class="btn" type="submit">Generate Analysis</button>
+          </form>
+        </div>
       </div>
     </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
 </html>

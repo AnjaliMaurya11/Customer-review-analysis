@@ -13,9 +13,9 @@ def generate_summary(reviews, sentiment_result, keywords):
 
     summary_parts = []
 
-    # =========================
-    # 🔹 SENTIMENT INSIGHT
-    # =========================
+   
+    #  SENTIMENT INSIGHT
+  
     pos = sentiment_result.get("Positive %", 0)
     neg = sentiment_result.get("Negative %", 0)
     neu = sentiment_result.get("Neutral %", 0)
@@ -33,9 +33,9 @@ def generate_summary(reviews, sentiment_result, keywords):
             "Customer feedback reflects a mix of positive and negative experiences."
         )
 
-    # =========================
-    # 🔹 KEYWORD INSIGHT
-    # =========================
+   
+    #  KEYWORD INSIGHT
+    
     positive_words = []
     negative_words = []
 
@@ -52,9 +52,8 @@ def generate_summary(reviews, sentiment_result, keywords):
         else:
             positive_words.append(phrase)
 
-    # =========================
-    # 🔹 BUILD SUMMARY
-    # =========================
+    #  BUILD SUMMARY
+   
 
     if positive_words:
         summary_parts.append(
@@ -70,9 +69,9 @@ def generate_summary(reviews, sentiment_result, keywords):
             + "."
         )
 
-    # =========================
-    # 🔹 FALLBACK
-    # =========================
+  
+    #  FALLBACK
+  
     if len(summary_parts) == 1:
         summary_parts.append(
             "Key themes were identified from customer reviews."

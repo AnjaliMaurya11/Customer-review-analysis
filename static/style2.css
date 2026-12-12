@@ -1,0 +1,189 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* BACKGROUND */
+body {
+  background: linear-gradient(180deg, #b3d9ff 0%, rgb(136 21 199 / 27%) 100%);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* SOFT GLOW  */
+body::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(37, 99, 235, 0.2);
+  filter: blur(100px);
+  z-index: -1;
+}
+
+/* MAIN CONTAINER */
+.mainBox {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+  width: 100%;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 0px 0px 15px 15px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 600;
+  color: #07123d;
+}
+
+/* CONTENT */
+.content {
+  flex: 1;
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  padding: 20px;
+}
+
+/* TEXT SECTION */
+.txt {
+  flex: 1;
+}
+
+.txt h1 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #07123d;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.txt p {
+  font-size: 16px;
+  color: black;
+  line-height: 1.6;
+}
+
+/* HIGHLIGHTED CHANGING WORD */
+#word {
+  color: rgb(136 21 199 / 76%);
+  font-weight: 700;
+}
+
+/* INPUT CARD */
+.inputArea {
+  flex: 1;
+  max-width: 480px;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 15px 40px rgba(193, 88, 222, 0.12);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* CARD HOVER */
+.inputArea:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(193, 78, 224, 0.12);
+}
+
+/* FORM TEXT */
+.inputArea p {
+  font-size: 16px;
+  color: black;
+  margin: 10px 0;
+  font-weight: 600;
+}
+
+/* INPUT FIELD */
+.inputbox {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  transition: 0.2s;
+}
+
+.inputbox:focus {
+  outline: none;
+  border-color: #07123d;
+  box-shadow: 0 0 0 2px rgba(7, 18, 61, 0.1);
+}
+
+/* BUTTON */
+.btn {
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid #07123d;
+  color: #07123d;
+  background: white;
+  font-size: 20px;
+  font-weight: 600;
+  padding: 12px 20px;
+  transition: 0.15s ease;
+}
+
+.btn:hover {
+  background: #07123d;
+  color: #fff;
+}
+
+/* CURSOR ANIMATION */
+#word::after {
+  content: "|";
+  animation: blink 1s infinite;
+  margin-left: 4px;
+}
+
+@keyframes blink {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  25%,
+  75% {
+    opacity: 0;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .txt h1 {
+    font-size: 34px;
+  }
+
+  .inputArea {
+    width: 100%;
+  }
+}

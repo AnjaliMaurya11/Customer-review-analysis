@@ -8,31 +8,22 @@ from app.summarizer import generate_summary
 
 app = Flask(__name__)
 
-
-# =========================
 # HOME PAGE
-# =========================
 @app.route('/')
 def home():
     return render_template('index.html')
 
 
-# =========================
 # RESULT DASHBOARD PAGE
-# =========================
 @app.route('/predict', methods=['POST'])
 def result():
-
     cleaned_reviews = []
     original_reviews = []
     ratings = None
 
     file = request.files.get('file')
 
-
-    # =========================
     # CSV INPUT
-    # =========================
     if file and file.filename != "":
 
         df = preprocess_csv(file)
@@ -53,10 +44,8 @@ def result():
         else:
             original_reviews = cleaned_reviews
 
-
-    # =========================
+    
     # MANUAL INPUT
-    # =========================
     else:
 
         manual_text = request.form.get('manual_reviews')
