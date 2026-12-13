@@ -9,12 +9,6 @@ from nltk.tokenize import word_tokenize
 nltk.download('punkt')
 nltk.download('stopwords')
 
-# Dataset path
-DATASET_PATH = "app/dataset/Womens Clothing E-Commerce Reviews.csv"
-
-# Output path
-OUTPUT_PATH = "app/dataset/cleaned_reviews.csv"
-
 
 # 1. Clean individual review text
 def clean_text(text):
@@ -59,7 +53,7 @@ def get_sentiment(rating):
     return None
 
 
-# 3. Preprocess dataset
+# 3. Preprocess uploaded CSV
 def preprocess_csv(file):
 
     df = pd.read_csv(file)
@@ -82,7 +76,7 @@ def preprocess_csv(file):
 
     # Remove rows with missing or empty reviews
     df = df.dropna(subset=["Review Text"])
-    df = df[df["Review Text"].str.strip() != ""]
+    df = df[df["Review Text"].astype(str).str.strip() != ""]
 
     # Remove rows with invalid ratings
     df = df[df["Rating"].isin([1, 2, 3, 4, 5])]
@@ -93,10 +87,10 @@ def preprocess_csv(file):
     # Convert ratings into sentiment labels
     df["Sentiment"] = df["Rating"].apply(get_sentiment)
 
-    # Create integer labels for DistilBERT training
+    # Create integer labels
     df["label"] = df["Sentiment"].astype(int)
 
-    # Keep only the required columns
+    # Keep only required columns
     df = df[[
         "Review Text",
         "Rating",
@@ -105,27 +99,14 @@ def preprocess_csv(file):
         "label"
     ]]
 
-    # Display results
     print("\nCleaned dataset shape:", df.shape)
-
-    print("\nFinal columns:")
-    print(df.columns.tolist())
-
     print("\nSentiment distribution:")
     print(df["Sentiment"].value_counts().sort_index())
 
-    print("\nLabel distribution:")
-    print(df["label"].value_counts().sort_index())
-
-    print("\nMissing values after cleaning:")
+    print("\nMissing values:")
     print(df.isnull().sum())
 
-    # Save cleaned dataset
-    df.to_csv(OUTPUT_PATH, index=False)
-
-    print("\nCleaned dataset saved successfully!")
-    print("File location:", OUTPUT_PATH)
-
+    # Return cleaned data without saving to CSV
     return df
 
 
@@ -141,33 +122,3 @@ def preprocess_manual(text):
     ]
 
     return cleaned
-
-
-# 5. Main execution
-if __name__ == "__main__":
-
-    print("\n========== DATASET INSPECTION ==========")
-
-    original_df = pd.read_csv(DATASET_PATH)
-
-    print("\nDataset shape:")
-    print(original_df.shape)
-
-    print("\nDataset columns:")
-    print(original_df.columns.tolist())
-
-    print("\nFirst five rows:")
-    print(original_df.head())
-
-    print("\nMissing values:")
-    print(original_df.isnull().sum())
-
-    print("\nDuplicate rows:")
-    print(original_df.duplicated().sum())
-
-    print("\nRating distribution:")
-    print(original_df["Rating"].value_counts().sort_index())
-
-    print("\n========== DATASET CLEANING ==========")
-
-    cleaned_df = preprocess_csv(DATASET_PATH)
